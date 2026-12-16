@@ -1,17 +1,31 @@
 {
-  "name": "secure-fullstack-billing-ecosystem",
+  "name": "noqs-billing-testing-pipeline",
   "version": "1.0.0",
-  "description": "Full-stack customer billing REST API with MySQL2 parameterized queries, transactional repository layer, and strict CORS isolation.",
-  "main": "backend/src/server.js",
+  "description": "NoQs Platform Billing Backend with Automated Unit & Integration Testing Pipeline (Jest + Supertest + DB Isolation Mocking)",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node backend/src/server.js",
-    "test": "node --test backend/tests/*.test.js"
+    "start": "node src/server.js",
+    "test": "jest --verbose --coverage",
+    "test:unit": "jest tests/unit --verbose",
+    "test:integration": "jest tests/integration --verbose",
+    "test:pipeline": "node scripts/run-pipeline.js"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.2",
-    "helmet": "^8.0.0",
-    "mysql2": "^3.11.3"
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ],
+    "coverageDirectory": "coverage",
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.js"
+    ]
   }
 }
